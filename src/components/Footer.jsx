@@ -1,67 +1,40 @@
 import React from "react";
 import { ArrowUp } from "lucide-react";
-import { soundManager } from "../utils/sound";
+
+const CURRENT_YEAR = new Date().getFullYear();
 
 export default function Footer({ onOpenResume }) {
   const scrollToTop = () => {
-    soundManager.playClick();
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
-    <footer className="footer-ivory-section">
-      <div className="section-container">
-        <div className="footer-main-flex-row">
-          {/* Monogram & Tagline */}
-          <div className="footer-brand-info">
-            <div className="footer-brand-header">
-              <div className="footer-monogram-box">SR</div>
-              <span className="footer-name-title">SHAM R</span>
-            </div>
-            <p className="footer-sub-tagline">
-              Software Developer & Team Leader based in Coimbatore, India.
-            </p>
-          </div>
+    <footer className="site-footer">
+      <div className="footer-inner">
+        <div className="footer-left">
+          <span className="footer-brand">Sham R</span>
+          <span className="footer-copy">
+            © {CURRENT_YEAR} Sham R · Coimbatore, India
+          </span>
+        </div>
 
-          {/* Navigation Links */}
-          <div className="footer-nav-links-row">
-            <a href="#about" className="footer-nav-link" onClick={() => soundManager.playHover()}>
-              About
-            </a>
-            <a href="#projects" className="footer-nav-link" onClick={() => soundManager.playHover()}>
-              Work
-            </a>
-            <a href="#experience" className="footer-nav-link" onClick={() => soundManager.playHover()}>
-              Experience
-            </a>
-            <a href="#skills" className="footer-nav-link" onClick={() => soundManager.playHover()}>
-              Skills
-            </a>
-            <a href="#contact" className="footer-nav-link" onClick={() => soundManager.playHover()}>
-              Contact
-            </a>
-            <button
-              className="footer-nav-btn-link"
-              onClick={() => {
-                soundManager.playClick();
-                onOpenResume();
-              }}
-            >
-              Resume
-            </button>
-            <button
-              className="footer-back-to-top"
-              onClick={scrollToTop}
-            >
-              <span>Back to top</span>
-              <ArrowUp size={13} />
-            </button>
-          </div>
-
-          {/* Copyright notice */}
-          <div className="footer-copyright-text">
-            © 2026 SHAM R. ALL RIGHTS RESERVED.
-          </div>
+        <div className="footer-links">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+          <button type="button" className="footer-btn-link" onClick={onOpenResume}>
+            Resume
+          </button>
+          <button
+            type="button"
+            className="footer-top-btn"
+            onClick={scrollToTop}
+            aria-label="Back to top"
+          >
+            <span>Top</span>
+            <ArrowUp size={14} />
+          </button>
         </div>
       </div>
     </footer>

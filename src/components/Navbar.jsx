@@ -1,166 +1,113 @@
 import React, { useState, useEffect } from "react";
-import { Terminal, Volume2, VolumeX, FileText, Menu, X, ArrowUpRight } from "lucide-react";
-import { soundManager } from "../utils/sound";
+import { FileText, Menu, X } from "lucide-react";
 
-export default function Navbar({ onOpenTerminal, onOpenResume }) {
+const navLinks = [
+  { label: "About", href: "#about", id: "about" },
+  { label: "Projects", href: "#projects", id: "projects" },
+  { label: "Skills", href: "#skills", id: "skills" },
+  { label: "Contact", href: "#contact", id: "contact" }
+];
+
+export default function Navbar({ onOpenResume }) {
   const [scrolled, setScrolled] = useState(false);
-  const [soundEnabled, setSoundEnabled] = useState(soundManager.enabled);
+  const [activeSection, setActiveSection] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 30);
+      setScrolled(window.scrollY > 20);
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    const sectionIds = navLinks.map((l) => l.id);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: "-30% 0px -55% 0px" }
+    );
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      observer.disconnect();
+    };
   }, []);
 
-  const toggleSound = () => {
-    const newState = soundManager.toggle();
-    setSoundEnabled(newState);
-  };
-
-  const navLinks = [
-    { label: "About", href: "#about" },
-    { label: "Work", href: "#projects" },
-    { label: "Experience", href: "#experience" },
-    { label: "Skills", href: "#skills" },
-  ];
-
   return (
-    <header className={`navbar-header ${scrolled ? "scrolled" : ""}`}>
-      <div className="navbar-container">
-        {/* Monogram Brand Mark */}
-        <a
-          href="#hero"
-          className="brand-logo"
-          onClick={() => soundManager.playHover()}
-        >
-          <div className="brand-badge-box">SR</div>
-          <div className="brand-text-block">
-            <span className="brand-title">SHAM R</span>
-            <span className="brand-role-caption">Software Team Leader</span>
-          </div>
+    <header className={`site-header ${scrolled ? "scrolled" : ""}`}>
+      <div className="site-header-inner">
+        <a href="#hero" className="brand-link" aria-label="Sham R — Home">
+          <span className="brand-mark">SR</span>
+          <span className="brand-name">Sham R</span>
         </a>
 
-        {/* Clean, Curated Desktop Links */}
-        <nav className="desktop-nav">
-          {navLinks.map((link, i) => (
+        <nav className="desktop-nav" aria-label="Primary Navigation">
+          {navLinks.map((link) => (
             <a
-              key={i}
+              key={link.id}
               href={link.href}
-              className="nav-link"
-              onClick={() => soundManager.playHover()}
+              className={`nav-item ${activeSection === link.id ? "active" : ""}`}
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        {/* Essential Quick Utilities */}
-        <div className="nav-utilities">
-          {/* Audio FX Toggle (Micro icon button) */}
+        <div className="header-actions">
           <button
-            className={`utility-btn sound-toggle-btn ${soundEnabled ? "active" : "muted"}`}
-            onClick={toggleSound}
-            title={soundEnabled ? "Mute Sound Effects" : "Enable Sound Effects"}
-            aria-label="Toggle Sound"
+            type="button"
+            className="btn-resume-nav"
+            onClick={onOpenResume}
           >
-            {soundEnabled ? <Volume2 size={15} /> : <VolumeX size={15} />}
+            <FileText size={15} />
+            <span>Resume</span>
           </button>
 
-          {/* Quick CLI Palette trigger (compact pill) */}
           <button
-            className="utility-btn terminal-btn"
-            onClick={() => {
-              soundManager.playClick();
-              onOpenTerminal();
-            }}
-            title="Open Interactive Terminal (Ctrl+K)"
-            aria-label="Open Terminal"
+            type="button"
+            className="mobile-menu-btn"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileMenuOpen}
           >
-            <Terminal size={14} />
-            <span className="key-hint">⌘K</span>
-          </button>
-
-          {/* Curriculum Vitae Modal */}
-          <button
-            className="utility-btn resume-btn"
-            onClick={() => {
-              soundManager.playClick();
-              onOpenResume();
-            }}
-            title="View & Print Curriculum Vitae"
-          >
-            <FileText size={14} />
-            <span className="btn-label">Resume</span>
-          </button>
-
-          {/* Clean Contact Action Button */}
-          <a
-            href="#contact"
-            className="nav-cta-btn"
-            onClick={() => soundManager.playClick()}
-          >
-            <span>Let's Talk</span>
-            <ArrowUpRight size={13} className="cta-arrow" />
-          </a>
-
-          {/* Mobile Menu Hamburger */}
-          <button
-            className="mobile-menu-toggle"
-            onClick={() => {
-              soundManager.playClick();
-              setMobileMenuOpen(!mobileMenuOpen);
-            }}
-            aria-label="Toggle Navigation Menu"
-          >
-            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="mobile-nav-drawer">
-          <div className="mobile-links-list">
-            {navLinks.map((link, i) => (
-              <a
-                key={i}
-                href={link.href}
-                className="mobile-nav-link"
-                onClick={() => {
-                  soundManager.playClick();
-                  setMobileMenuOpen(false);
-                }}
-              >
-                {link.label}
-              </a>
-            ))}
-            <div className="mobile-drawer-actions">
-              <button
-                className="mobile-drawer-btn"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenResume();
-                }}
-              >
-                <FileText size={16} />
-                <span>View Full Curriculum Vitae</span>
-              </button>
-              <button
-                className="mobile-drawer-btn"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenTerminal();
-                }}
-              >
-                <Terminal size={16} />
-                <span>Interactive Terminal (CLI)</span>
-              </button>
-            </div>
-          </div>
-        </div>
+        <nav className="mobile-nav-drawer" aria-label="Mobile Navigation">
+          {navLinks.map((link) => (
+            <a
+              key={link.id}
+              href={link.href}
+              className={`mobile-nav-link ${activeSection === link.id ? "active" : ""}`}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              {link.label}
+            </a>
+          ))}
+          <button
+            type="button"
+            className="mobile-resume-btn"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onOpenResume();
+            }}
+          >
+            <FileText size={16} />
+            <span>View & Download Resume</span>
+          </button>
+        </nav>
       )}
     </header>
   );

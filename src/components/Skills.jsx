@@ -1,86 +1,62 @@
-import React from "react";
-import { soundManager } from "../utils/sound";
+import React, { useState } from "react";
+import { Database, Layout, Server, Smartphone, Wrench } from "lucide-react";
+import { skillCategories } from "../data/portfolioData";
 
-const skillCategories = [
-  {
-    index: "01 / CLIENT",
-    title: "Frontend Engineering",
-    desc: "Component architecture, interactive rendering, WebGL canvas, and state hydration.",
-    skills: ["React.js", "Next.js", "JavaScript (ES6+)", "Tailwind CSS", "HTML5 & CSS3", "WebGL / Canvas", "Bootstrap"]
-  },
-  {
-    index: "02 / RUNTIME",
-    title: "Backend & Systems",
-    desc: "Scalable micro-services, asynchronous workers, and robust RESTful API design.",
-    skills: ["Node.js", "Express.js", "PHP", "RESTful Architecture", "Python (FastAPI/Django)", "JWT Auth"]
-  },
-  {
-    index: "03 / MOBILE",
-    title: "Mobile Engineering",
-    desc: "Offline-first mobile workflows, local database indexing, and sensor background work.",
-    skills: ["Android Studio", "Kotlin", "Java", "Android XML UI", "SQLite / Room", "GPS Telemetry", "Flutter"]
-  },
-  {
-    index: "04 / PERSISTENCE",
-    title: "Database & Caching",
-    desc: "Reliable relational schemas, low-latency queries, indexing, and data consistency.",
-    skills: ["MySQL", "PostgreSQL", "MS SQL Server", "MongoDB", "Query Optimization", "Schema Indexing"]
-  },
-  {
-    index: "05 / CLOUD",
-    title: "Cloud & DevOps",
-    desc: "Continuous integration release cycles, Linux environments, and zero-downtime deploys.",
-    skills: ["AWS Fundamentals", "CI/CD Pipelines", "Linux Administration", "cPanel / DirectAdmin", "Vercel / Netlify"]
-  },
-  {
-    index: "06 / LEADERSHIP",
-    title: "Tooling & Pod Leadership",
-    desc: "Stringent code reviews, automated inspection testing, and sprint delivery velocity.",
-    skills: ["Git & GitHub", "Postman", "OpenCV (Computer Vision)", "Agile Sprint Leadership", "Code RFC Reviews"]
-  }
-];
+const categoryIcons = {
+  Frontend: Layout,
+  Backend: Server,
+  "Mobile Development": Smartphone,
+  Database: Database,
+  "Tools & Deployment": Wrench
+};
 
 export default function Skills() {
+  const [selectedSkill, setSelectedSkill] = useState(null);
+
   return (
-    <section id="skills" className="toolkit-ivory-section">
+    <section id="skills" className="skills-section">
       <div className="section-container">
-        {/* Section Header */}
-        <div className="section-header-editorial reveal-on-scroll">
-          <div className="section-label-chip ivory-theme">
-            <span className="chip-dot"></span>
-            <span>05 / TECHNICAL TOOLKIT</span>
-          </div>
-          <h2 className="section-main-title ivory-theme">
-            A practical toolkit for <span className="serif-accent ivory-mode">complex systems</span>.
+        <div className="section-header reveal-on-scroll">
+          <span className="section-eyebrow">Technical Skills</span>
+          <h2 className="section-title">
+            Core technologies used in production
           </h2>
-          <p className="section-desc ivory-theme">
-            Granular breakdown of production-tested technologies across web frontends, backend APIs, native Android mobile applications, database optimization, and computer vision.
-          </p>
+          {selectedSkill && (
+            <p className="skill-selection-hint">
+              Highlighted: <strong>{selectedSkill}</strong>
+            </p>
+          )}
         </div>
 
-        {/* 6 Category Grid */}
-        <div className="toolkit-six-grid">
-          {skillCategories.map((cat, i) => (
-            <div
-              key={i}
-              className={`toolkit-ivory-card reveal-on-scroll delay-${(i % 3) * 100}`}
-              onMouseEnter={() => soundManager.playHover()}
-            >
-              <div className="toolkit-card-header">
-                <span className="toolkit-cat-index">{cat.index}</span>
-                <h3 className="toolkit-cat-title">{cat.title}</h3>
-                <p className="toolkit-cat-desc">{cat.desc}</p>
-              </div>
-
-              <div className="toolkit-chips-ribbon">
-                {cat.skills.map((skill, sIdx) => (
-                  <span key={sIdx} className="toolkit-skill-chip">
-                    {skill}
+        <div className="skills-categories-grid">
+          {skillCategories.map((category, idx) => {
+            const Icon = categoryIcons[category.title] || Wrench;
+            return (
+              <div key={idx} className={`skill-category-block spotlight-card reveal-on-scroll reveal-delay-${(idx % 5) + 1}`}>
+                <h3 className="skill-category-title">
+                  <span className="skill-cat-icon" aria-hidden="true">
+                    <Icon size={16} />
                   </span>
-                ))}
+                  <span>{category.title}</span>
+                </h3>
+                <div className="skill-pills-wrap">
+                  {category.skills.map((skill, sIdx) => {
+                    const isSelected = selectedSkill === skill;
+                    return (
+                      <button
+                        key={sIdx}
+                        type="button"
+                        className={`skill-pill ${isSelected ? "is-selected" : ""}`}
+                        onClick={() => setSelectedSkill(isSelected ? null : skill)}
+                      >
+                        {skill}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

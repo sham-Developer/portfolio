@@ -1,179 +1,201 @@
-import React from "react";
-import { ArrowUpRight, Download, Terminal, ChevronDown } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Code2,
+  Cpu,
+  Database,
+  Eye,
+  FileText,
+  Layers,
+  Mail,
+  Smartphone
+} from "lucide-react";
 import { Github, Linkedin } from "./Icons";
-import confetti from "canvas-confetti";
-import { soundManager } from "../utils/sound";
 import { personalInfo } from "../data/portfolioData";
 
-export default function Hero({ onOpenTerminal, onOpenResume }) {
-  const triggerDownload = () => {
-    soundManager.playSuccess();
-    confetti({
-      particleCount: 80,
-      spread: 60,
-      origin: { y: 0.7 }
-    });
-    onOpenResume();
+const ROLES = [
+  "Software Developer",
+  "Full Stack Developer",
+  "Android Developer",
+  "Software Team Leader"
+];
+
+const CUBE_FACES = [
+  { label: "React", icon: Code2, cls: "cube-front" },
+  { label: "Node.js", icon: Cpu, cls: "cube-back" },
+  { label: "Android", icon: Smartphone, cls: "cube-right" },
+  { label: "OpenCV", icon: Eye, cls: "cube-left" },
+  { label: "MySQL", icon: Database, cls: "cube-top" },
+  { label: "Full Stack", icon: Layers, cls: "cube-bottom" }
+];
+
+export default function Hero({ onOpenResume }) {
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [typedText, setTypedText] = useState(ROLES[0]);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const sceneRef = useRef(null);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+
+  // Typing / cycling role animation
+  useEffect(() => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) {
+      return;
+    }
+
+    const currentRole = ROLES[roleIndex];
+    let timeout;
+
+    if (!isDeleting && typedText === currentRole) {
+      timeout = setTimeout(() => setIsDeleting(true), 1800);
+    } else if (isDeleting && typedText === "") {
+      timeout = setTimeout(() => {
+        setIsDeleting(false);
+        setRoleIndex((prev) => (prev + 1) % ROLES.length);
+      }, 250);
+    } else {
+      const speed = isDeleting ? 45 : 80;
+      timeout = setTimeout(() => {
+        const nextText = isDeleting
+          ? currentRole.slice(0, typedText.length - 1)
+          : currentRole.slice(0, typedText.length + 1);
+        setTypedText(nextText);
+      }, speed);
+    }
+
+    return () => clearTimeout(timeout);
+  }, [typedText, isDeleting, roleIndex]);
+
+  const handleSceneMouseMove = (e) => {
+    if (!sceneRef.current) return;
+    const rect = sceneRef.current.getBoundingClientRect();
+    const relX = (e.clientX - rect.left) / rect.width - 0.5;
+    const relY = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ x: relY * -22, y: relX * 22 });
+  };
+
+  const handleSceneMouseLeave = () => {
+    setTilt({ x: 0, y: 0 });
   };
 
   return (
-    <section id="hero" className="hero-obsidian-section">
-      <div className="hero-grid-ambient-bg"></div>
-
-      <div className="hero-inner-container">
-        {/* Left Column (Editorial Typography & Meta) */}
-        <div className="hero-text-col reveal-on-scroll">
-          {/* Overhead Category Badge */}
-          <div className="overhead-badge">
-            <span className="badge-dot"></span>
-            <span className="badge-text">ENGINEERING / ARCHITECTURE / LEADERSHIP</span>
+    <section id="hero" className="hero-section">
+      <div className="hero-container">
+        <div className="hero-content">
+          <div className="hero-status-badge">
+            <span className="status-pulse-dot" aria-hidden="true" />
+            <span>Available for opportunities</span>
           </div>
 
-          {/* Monolithic Display Headline */}
-          <h1 className="hero-display-headline">
-            I lead engineering pods and build systems that <span className="serif-accent">never break in production</span>.
+          <h1 className="hero-name">
+            Hi, I&apos;m <span className="hero-name-accent">{personalInfo.name}</span>
           </h1>
 
-          {/* Narrative Sub-description */}
-          <p className="hero-narrative-lead">
-            Software Developer and Team Leader at Fisto Tech. Leading 5+ developers shipping high-throughput web platforms, offline-first Android apps, and sub-millisecond computer vision inspection pipelines.
+          <div className="hero-typed-role" aria-live="polite">
+            <span className="typed-role-text">{typedText}</span>
+            <span className="typed-cursor" aria-hidden="true">|</span>
+          </div>
+
+          <p className="hero-intro">
+            {personalInfo.intro}
           </p>
 
-          {/* CTA Action Row */}
-          <div className="hero-actions-row">
-            <a
-              href="#projects"
-              className="btn-gold-primary"
-              onClick={() => soundManager.playClick()}
-            >
-              <span>Explore Selected Work</span>
-              <span className="btn-inner-arrow">↓</span>
-            </a>
-
-            <a
-              href="#contact"
-              className="btn-gold-ghost"
-              onClick={() => soundManager.playClick()}
-            >
-              <span>Direct Inquiry</span>
-              <span className="btn-inner-arrow">→</span>
+          <div className="hero-cta-group">
+            <a href="#projects" className="btn-primary">
+              <span>View Projects</span>
+              <ArrowDown size={16} />
             </a>
 
             <button
-              className="btn-gold-outline-sm"
-              onClick={triggerDownload}
-              title="View & Download Curriculum Vitae"
+              type="button"
+              className="btn-secondary"
+              onClick={onOpenResume}
             >
-              <Download size={14} />
-              <span>CV</span>
+              <FileText size={16} />
+              <span>Download Resume</span>
             </button>
 
-            <button
-              className="btn-gold-cli-sm"
-              onClick={() => {
-                soundManager.playClick();
-                onOpenTerminal();
-              }}
-              title="Launch CLI Terminal (Ctrl+K)"
-            >
-              <Terminal size={14} />
-              <span>CLI</span>
-            </button>
+            <a href="#contact" className="btn-text-link">
+              <Mail size={15} />
+              <span>Contact Me</span>
+            </a>
           </div>
 
-          {/* Live Telemetry Status Line */}
-          <div className="hero-telemetry-row">
-            <span className="telemetry-beacon">
-              <span className="telemetry-ping"></span>
-              <span className="telemetry-core"></span>
-            </span>
-            <span className="telemetry-label">
-              CURRENTLY LEADING ENGINEERING PODS & DELIVERING HIGH-SCALE SOFTWARE AT FISTO TECH
-            </span>
-          </div>
-
-          {/* Social Channels Row */}
-          <div className="hero-social-strip">
+          <div className="hero-meta-links">
             <a
               href={personalInfo.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="hero-social-link"
-              onClick={() => soundManager.playHover()}
+              className="social-pill"
             >
               <Github size={15} />
-              <span>GITHUB</span>
-              <ArrowUpRight size={11} />
+              <span>GitHub</span>
+              <ArrowUpRight size={13} />
             </a>
 
             <a
               href={personalInfo.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="hero-social-link"
-              onClick={() => soundManager.playHover()}
+              className="social-pill"
             >
               <Linkedin size={15} />
-              <span>LINKEDIN</span>
-              <ArrowUpRight size={11} />
+              <span>LinkedIn</span>
+              <ArrowUpRight size={13} />
             </a>
 
-            <a
-              href={`mailto:${personalInfo.email}`}
-              className="hero-social-link"
-              onClick={() => soundManager.playHover()}
-            >
-              <span>{personalInfo.email}</span>
-              <ArrowUpRight size={11} />
-            </a>
+            <span className="hero-location-tag">{personalInfo.location}</span>
           </div>
         </div>
 
-        {/* Right Column (Precision 3D Machined Engineering Sculpture) */}
-        <div className="hero-visual-col reveal-on-scroll delay-100">
-          <div className="hero-artwork-frame">
-            {/* Top Coordinate Label */}
-            <div className="artwork-meta-tag top-left">
-              // SYS_REF.01 [SHAM_POD]
-            </div>
-            <div className="artwork-meta-tag bottom-right">
-              REAL-TIME / 15+ DELIVERIES • 99.9% UPTIME
-            </div>
-
-            {/* High-Resolution Machined 3D Render Image */}
-            <div className="artwork-image-wrapper">
-              <img
-                src="/assets/hero_sculpture.png"
-                alt="Architectural metallic engineering sculpture with orbital geometry in titanium and gold"
-                className="artwork-image"
-                loading="eager"
-              />
-              <div className="artwork-overlay-gradient"></div>
-
-              {/* Monospace Technical Overlay Tag */}
-              <div className="artwork-caption-box">
-                <span className="caption-category">ARCHITECTURE / 01</span>
-                <span className="caption-metric">SYSTEM INTEGRITY: OPTIMAL</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Bottom Architectural Bar */}
-      <div className="hero-bottom-bar reveal-on-scroll delay-200">
-        <div className="bar-location">
-          COIMBATORE, TAMIL NADU, INDIA // AVAILABLE FOR LEADERSHIP & ARCHITECTURAL ROLES
-        </div>
-        <a
-          href="#stats"
-          className="bar-scroll-prompt"
-          onClick={() => soundManager.playHover()}
+        {/* Interactive 3D Tech Cube & Orbital Visual */}
+        <div
+          className="hero-visual"
+          ref={sceneRef}
+          onMouseMove={handleSceneMouseMove}
+          onMouseLeave={handleSceneMouseLeave}
         >
-          <span>SCROLL TO DISCOVER</span>
-          <ChevronDown size={14} className="bounce-arrow" />
-        </a>
+          <div
+            className="hero-3d-stage"
+            style={{
+              transform: `perspective(900px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`
+            }}
+          >
+            <div className="orbit-ring orbit-ring-1" aria-hidden="true">
+              <span className="orbit-dot" />
+            </div>
+            <div className="orbit-ring orbit-ring-2" aria-hidden="true">
+              <span className="orbit-dot" />
+            </div>
+
+            <div className="floating-cube" aria-hidden="true">
+              {CUBE_FACES.map((face) => {
+                const Icon = face.icon;
+                return (
+                  <div key={face.cls} className={`cube-face ${face.cls}`}>
+                    <Icon size={24} />
+                    <span>{face.label}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="hero-visual-caption">
+            <span>Interactive Stack</span>
+            <strong>Web · Android · Computer Vision</strong>
+          </div>
+        </div>
       </div>
+
+      {/* Scroll Down Indicator */}
+      <a href="#snapshot" className="hero-scroll-indicator" aria-label="Scroll to Professional Snapshot">
+        <span className="scroll-mouse" aria-hidden="true">
+          <span className="scroll-wheel" />
+        </span>
+        <span className="scroll-label">Scroll</span>
+      </a>
     </section>
   );
 }

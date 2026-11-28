@@ -1,132 +1,107 @@
 import React, { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Check, Copy, FileText, Globe, Mail, MapPin, Phone } from "lucide-react";
 import { Github, Linkedin } from "./Icons";
-import confetti from "canvas-confetti";
-import { soundManager } from "../utils/sound";
 import { personalInfo } from "../data/portfolioData";
 
-export default function Contact() {
+export default function Contact({ onOpenResume }) {
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = () => {
-    soundManager.playSuccess();
-    navigator.clipboard.writeText(personalInfo.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 3000);
-  };
-
-  const handleStartConversation = () => {
-    soundManager.playSuccess();
-    confetti({
-      particleCount: 80,
-      spread: 60,
-      origin: { y: 0.7 }
-    });
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(personalInfo.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    }
   };
 
   return (
-    <section id="contact" className="contact-obsidian-section">
+    <section id="contact" className="contact-section">
       <div className="section-container">
-        {/* Section Header */}
-        <div className="contact-header-centered reveal-on-scroll">
-          <div className="section-label-chip">
-            <span className="chip-dot"></span>
-            <span>08 / NEXT COLLABORATION</span>
-          </div>
-          <h2 className="contact-main-display-title">
-            Have a project in mind or an engineering role to discuss? <span className="serif-accent">Let's talk</span>.
-          </h2>
-          <p className="contact-narrative-sub">
-            Whether you need a software team leader to orchestrate delivery sprints or a full-stack engineer to build web platforms, Android apps, or OpenCV inspection systems, I'm open to discussing opportunities.
-          </p>
-        </div>
+        <div className="contact-card spotlight-card reveal-on-scroll">
+          <div className="contact-main-col">
+            <span className="section-eyebrow">Contact</span>
+            <h2 className="section-title">
+              Open to Software, Android, Frontend, and Full-Stack roles
+            </h2>
+            <p className="section-subtitle">
+              If you are hiring or looking for an engineer to build and lead web or mobile products, feel free to reach out directly.
+            </p>
 
-        {/* 2-Column Contact Interaction Grid */}
-        <div className="contact-two-column-grid">
-          {/* Card 1: Direct Inquiry & Copy */}
-          <div
-            className="contact-interaction-card reveal-on-scroll delay-100"
-            onMouseEnter={() => soundManager.playHover()}
-          >
-            <div className="card-top-content">
-              <span className="contact-card-sublabel">EMAIL</span>
-              <div className="contact-email-monoline">
-                {personalInfo.email}
-              </div>
-              <p className="contact-card-note">
-                I typically respond to inquiries within 24 hours.
-              </p>
-            </div>
-
-            <button
-              className={`btn-contact-clipboard ${copied ? "copied" : ""}`}
-              onClick={handleCopyEmail}
-            >
-              {copied ? "COPIED TO CLIPBOARD ✓" : "COPY EMAIL ADDRESS"}
-            </button>
-          </div>
-
-          {/* Card 2: Telemetry & Location Details */}
-          <div
-            className="contact-interaction-card reveal-on-scroll delay-200"
-            onMouseEnter={() => soundManager.playHover()}
-          >
-            <div className="telemetry-specs-list">
-              <div className="telemetry-spec-item">
-                <span className="spec-label">LOCATION</span>
-                <span className="spec-value">{personalInfo.location}</span>
-              </div>
-              <div className="telemetry-spec-item">
-                <span className="spec-label">TIMEZONE</span>
-                <span className="spec-value">Indian Standard Time (IST / UTC+5:30)</span>
-              </div>
-              <div className="telemetry-spec-item">
-                <span className="spec-label">TELEPHONE / WHATSAPP</span>
-                <span className="spec-value">{personalInfo.phone}</span>
-              </div>
-              <div className="telemetry-spec-item">
-                <span className="spec-label">CURRENT MANDATE</span>
-                <span className="spec-value text-gold">Leading 5+ Developers at Fisto Tech</span>
-              </div>
-            </div>
-
-            <div className="social-links-duo">
+            <div className="contact-actions-row">
               <a
-                href={personalInfo.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-btn-box"
-                onClick={() => soundManager.playHover()}
+                href={`mailto:${personalInfo.email}?subject=Opportunity%20for%20Sham%20R`}
+                className="btn-primary"
               >
-                <Github size={15} />
-                <span>GITHUB</span>
-                <ArrowUpRight size={12} />
+                <Mail size={16} />
+                <span>Send Email</span>
               </a>
 
-              <a
-                href={personalInfo.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-btn-box"
-                onClick={() => soundManager.playHover()}
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={handleCopyEmail}
               >
-                <Linkedin size={15} />
-                <span>LINKEDIN</span>
-                <ArrowUpRight size={12} />
-              </a>
+                {copied ? <Check size={16} /> : <Copy size={16} />}
+                <span>{copied ? "Email Copied" : personalInfo.email}</span>
+              </button>
+
+              {onOpenResume && (
+                <button
+                  type="button"
+                  className="btn-text-link"
+                  onClick={onOpenResume}
+                >
+                  <FileText size={15} />
+                  <span>View Resume</span>
+                </button>
+              )}
             </div>
           </div>
-        </div>
 
-        {/* Primary Action Button */}
-        <div className="contact-primary-cta-row reveal-on-scroll delay-300">
-          <a
-            href={`mailto:${personalInfo.email}?subject=Collaboration%20Inquiry%20with%20Sham%20R`}
-            className="btn-start-conversation"
-            onClick={handleStartConversation}
-          >
-            <span>START A CONVERSATION ↗</span>
-          </a>
+          <div className="contact-details-col">
+            <div className="contact-detail-item">
+              <span className="detail-label">
+                <MapPin size={13} />
+                <span>Location</span>
+              </span>
+              <span className="detail-value">{personalInfo.location}</span>
+            </div>
+            <div className="contact-detail-item">
+              <span className="detail-label">
+                <Phone size={13} />
+                <span>Phone</span>
+              </span>
+              <span className="detail-value">{personalInfo.phone}</span>
+            </div>
+            <div className="contact-detail-item">
+              <span className="detail-label">
+                <Globe size={13} />
+                <span>Profiles</span>
+              </span>
+              <div className="contact-social-links">
+                <a
+                  href={personalInfo.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-pill"
+                >
+                  <Github size={15} />
+                  <span>GitHub</span>
+                  <ArrowUpRight size={13} />
+                </a>
+                <a
+                  href={personalInfo.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-pill"
+                >
+                  <Linkedin size={15} />
+                  <span>LinkedIn</span>
+                  <ArrowUpRight size={13} />
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

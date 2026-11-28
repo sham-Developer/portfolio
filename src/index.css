@@ -1,79 +1,60 @@
 /* ==========================================================================
-   OBSIDIAN & GOLD EDITORIAL DESIGN SYSTEM
-   Stitch Project: 17473536410133088045 (Alex Morgan Architectural Portfolio)
-   Adapted for Sham R — Software Developer & Team Leader
-
-   Colors:
-   - Obsidian Canvas: #101010 / #131313
-   - Elevated Charcoal: #161616 / #191919 / #201F1F
-   - Graphite Hairlines: #272727 / #353534
-   - Champagne Gold: #C5A46D / #E5C188 / #A98750
-   - Warm Ivory: #F5F2EB / #EBE7DF / #E5E2E1
-   - Text Muted: #9A8F81 / #85837E / #D1C5B6
-   Typography:
-   - Display & Headlines: 'Space Grotesk', sans-serif
-   - Body & Prose: 'Inter', sans-serif
-   - Annotations & Code: 'JetBrains Mono', monospace
-   Corners: 0px Sharp (Monolithic architectural planar design)
+   DESIGN SYSTEM TOKENS — SHAM R PORTFOLIO
+   Restrained Obsidian & Champagne Gold Editorial System
    ========================================================================== */
 
 :root {
-  /* Obsidian Dark Surfaces */
-  --bg-obsidian: #101010;
-  --bg-surface: #131313;
-  --bg-surface-elevated: #161616;
-  --bg-panel: #191919;
-  --bg-card: #201F1F;
-  --bg-card-hover: #262525;
-  --bg-container-lowest: #0e0e0e;
+  /* Surfaces */
+  --bg-obsidian: #0b0c0f;
+  --bg-surface: #121419;
+  --bg-surface-elevated: #171a21;
+  --bg-panel: #15181e;
+  --bg-card: #14171d;
+  --bg-card-hover: #1a1e26;
+  --bg-ivory: #f5f2eb;
+  --bg-ivory-card: #ffffff;
 
-  /* Alternating Warm Ivory Section Surfaces */
-  --bg-ivory: #F5F2EB;
-  --bg-ivory-card: #FFFFFF;
-  --bg-ivory-card-hover: #F8F6F0;
+  /* Accent (Champagne Gold — used sparingly) */
+  --gold-primary: #d4b27c;
+  --gold-bright: #e6c999;
+  --gold-muted: #9e7d47;
+  --gold-dim: rgba(212, 178, 124, 0.12);
+
+  /* Typography Colors */
+  --text-primary: #f4f5f7;
+  --text-secondary: #d1d5de;
+  --text-body: #aeb4c0;
+  --text-muted: #848b99;
+  --text-dim: #666d7a;
   --text-ivory-heading: #121212;
-  --text-ivory-body: #2B2927;
-  --text-ivory-muted: #3D3A36;
-  --border-ivory: #CBC7BD;
+  --text-ivory-body: #2b2927;
+  --text-ivory-muted: #4b4742;
 
-  /* Champagne & Antique Gold Accents */
-  --gold-primary: #D4B27C;
-  --gold-bright: #F0D39E;
-  --gold-muted: #8E6B2E;
-  --gold-dim: rgba(212, 178, 124, 0.16);
-  --gold-glow: rgba(212, 178, 124, 0.28);
+  /* Borders */
+  --border-subtle: #222631;
+  --border-strong: #2f3544;
+  --border-gold-subtle: rgba(212, 178, 124, 0.35);
+  --border-ivory: #d6d1c7;
 
-  /* Obsidian Typography */
-  --text-primary: #FFFFFF;
-  --text-secondary: #F0ECE6;
-  --text-body: #E2D9CE;
-  --text-muted: #B5ABA0;
-  --text-dim: #948B80;
+  /* Fonts */
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-editorial: "Newsreader", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Structural Hairline Borders */
-  --border-subtle: #333333;
-  --border-strong: #444443;
-  --border-gold: #D4B27C;
-  --border-gold-subtle: rgba(212, 178, 124, 0.4);
+  /* Radii & Motion */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Human Designer Typography Tokens (Banning Generic Inter) */
-  --font-display: 'Space Grotesk', -apple-system, sans-serif;
-  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-editorial: 'Newsreader', Georgia, serif;
-  --font-mono: 'JetBrains Mono', monospace;
-
-  /* Monolithic Shadows & Transitions */
-  --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.4);
-  --shadow-elevated: 0 12px 40px rgba(0, 0, 0, 0.6);
-  --shadow-gold: 0 0 24px rgba(197, 164, 109, 0.12);
-  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
-
-  --max-width: 1280px;
-  --header-height: 80px;
+  --max-width: 1120px;
+  --header-height: 68px;
 }
 
-/* Reset & Monolithic Layout Rules */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -81,6 +62,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 84px;
   font-size: 16px;
   background-color: var(--bg-obsidian);
   color: var(--text-body);
@@ -91,138 +73,116 @@ html {
 
 body {
   min-height: 100vh;
-  position: relative;
-  overflow-x: hidden;
   background-color: var(--bg-obsidian);
   color: var(--text-secondary);
-  line-height: 1.6;
+  line-height: 1.65;
+  overflow-x: hidden;
 }
 
-/* Selection */
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-primary);
+  outline-offset: 2px;
+}
+
 ::selection {
   background-color: var(--gold-primary);
-  color: #101010;
+  color: #0b0c0f;
 }
 
-/* Custom Architectural Scrollbar */
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #101010;
+  background: var(--bg-obsidian);
 }
 ::-webkit-scrollbar-thumb {
-  background: #272727;
+  background: #282c38;
+  border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--gold-primary);
 }
 
-/* Reading Progress Indicator */
+/* Top Reading Progress Bar */
 .scroll-progress-indicator {
   position: fixed;
   top: 0;
   left: 0;
   height: 2px;
   background: var(--gold-primary);
-  z-index: 10000;
+  z-index: 1000;
+  pointer-events: none;
   transition: width 0.1s linear;
 }
 
-/* Global Container */
+/* Shared Section Container */
 .section-container {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 100px 32px;
-  position: relative;
+  padding: 80px 24px;
   width: 100%;
 }
 
 @media (max-width: 768px) {
   .section-container {
-    padding: 70px 20px;
+    padding: 56px 20px;
   }
 }
 
-/* Shared Section Headers */
-.section-header-editorial {
-  margin-bottom: 60px;
-  max-width: 800px;
+.section-header {
+  margin-bottom: 40px;
+  max-width: 680px;
 }
 
-.section-label-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
+.section-eyebrow {
+  display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--gold-primary);
-  margin-bottom: 16px;
+  margin-bottom: 10px;
 }
 
-.section-label-chip.ivory-theme {
-  color: var(--gold-muted);
-}
-
-.section-label-chip .chip-dot {
-  width: 6px;
-  height: 6px;
-  background-color: var(--gold-primary);
-}
-
-.section-label-chip.ivory-theme .chip-dot {
-  background-color: var(--gold-muted);
-}
-
-.section-main-title {
+.section-title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.8vw, 3rem);
-  font-weight: 400;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 600;
   line-height: 1.2;
+  letter-spacing: -0.02em;
   color: var(--text-primary);
-  letter-spacing: -0.025em;
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 
-.section-main-title.ivory-theme {
-  color: var(--text-ivory-heading);
-}
-
-.section-desc {
-  font-family: var(--font-body);
-  font-size: 1.05rem;
-  line-height: 1.7;
+.section-subtitle {
+  font-size: 1rem;
+  line-height: 1.65;
   color: var(--text-body);
-  max-width: 700px;
 }
 
-.section-desc.ivory-theme {
-  color: var(--text-ivory-muted);
-}
-
-/* Typography Utility Classes */
-.text-gold { color: var(--gold-primary); }
-.text-gold-bright { color: var(--gold-bright); }
-.text-ivory { color: var(--bg-ivory); }
-.serif-accent {
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-weight: 400;
-  color: var(--gold-primary);
-  letter-spacing: -0.01em;
-}
-.serif-accent.ivory-mode {
-  color: var(--gold-muted);
-}
-
-/* Scroll reveal animations */
+/* Bidirectional Scroll Reveal Animation */
 .reveal-on-scroll {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s var(--ease-editorial), transform 0.7s var(--ease-editorial);
+  transform: translateY(50px);
+  transition:
+    opacity 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   will-change: opacity, transform;
 }
 
@@ -231,7 +191,19 @@ body {
   transform: translateY(0);
 }
 
-.delay-100 { transition-delay: 100ms; }
-.delay-200 { transition-delay: 200ms; }
-.delay-300 { transition-delay: 300ms; }
-.delay-400 { transition-delay: 400ms; }
+.reveal-on-scroll.is-visible.reveal-delay-1 { transition-delay: 40ms; }
+.reveal-on-scroll.is-visible.reveal-delay-2 { transition-delay: 80ms; }
+.reveal-on-scroll.is-visible.reveal-delay-3 { transition-delay: 120ms; }
+.reveal-on-scroll.is-visible.reveal-delay-4 { transition-delay: 160ms; }
+.reveal-on-scroll.is-visible.reveal-delay-5 { transition-delay: 200ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

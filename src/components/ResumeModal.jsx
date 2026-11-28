@@ -1,6 +1,5 @@
 import React, { useEffect } from "react";
 import { X, Printer, Phone, Mail, MapPin, ExternalLink } from "lucide-react";
-import confetti from "canvas-confetti";
 import { soundManager } from "../utils/sound";
 import { personalInfo, experience, education, projects } from "../data/portfolioData";
 
@@ -26,11 +25,6 @@ export default function ResumeModal({ isOpen, onClose }) {
 
   const handleDownload = () => {
     soundManager.playSuccess();
-    confetti({
-      particleCount: 100,
-      spread: 70,
-      origin: { y: 0.6 }
-    });
     window.print();
   };
 
