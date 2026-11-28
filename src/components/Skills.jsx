@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Database, Layout, Server, Smartphone, Wrench } from "lucide-react";
 import { skillCategories } from "../data/portfolioData";
+import TechIcon from "./TechIcon";
 
 const categoryIcons = {
   Frontend: Layout,
@@ -49,7 +50,8 @@ export default function Skills() {
                         className={`skill-pill ${isSelected ? "is-selected" : ""}`}
                         onClick={() => setSelectedSkill(isSelected ? null : skill)}
                       >
-                        {skill}
+                        <TechIcon name={skill} size={13} />
+                        <span>{skill}</span>
                       </button>
                     );
                   })}

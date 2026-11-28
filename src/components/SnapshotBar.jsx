@@ -16,7 +16,7 @@ export default function SnapshotBar() {
                 <div className="snapshot-top-row">
                   <div className="snapshot-value">{item.value}</div>
                   <span className="snapshot-icon-badge" aria-hidden="true">
-                    <Icon size={16} />
+                    <Icon size={20} strokeWidth={2} />
                   </span>
                 </div>
                 <div className="snapshot-label">{item.label}</div>
