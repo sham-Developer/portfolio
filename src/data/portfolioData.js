@@ -82,6 +82,7 @@ export const experience = [
 export const projects = [
   {
     id: "crm-system",
+    scope: "company",
     title: "Customer Relationship Management (CRM) System",
     category: "Full Stack Web & Mobile",
     badge: "Featured",
@@ -102,6 +103,7 @@ export const projects = [
   },
   {
     id: "alloy-wheel-inspection",
+    scope: "company",
     title: "Real-Time Alloy Wheel Inspection System",
     category: "Computer Vision / Python",
     badge: "Automation",
@@ -122,6 +124,7 @@ export const projects = [
   },
   {
     id: "smart-irrigation",
+    scope: "company",
     title: "Smart Irrigation Design Platform",
     category: "Native Android",
     badge: "Mobile",
@@ -142,6 +145,7 @@ export const projects = [
   },
   {
     id: "3d-mockup-platform",
+    scope: "company",
     title: "3D Website with Mockup Pattern Application",
     category: "Full Stack / 3D Web",
     badge: "3D Visualization",
@@ -162,6 +166,7 @@ export const projects = [
   },
   {
     id: "product-distribution",
+    scope: "company",
     title: "Product Distribution Management System",
     category: "Android & Backend",
     badge: "Supply Chain",
@@ -181,6 +186,8 @@ export const projects = [
     demoType: "distribution-demo"
   }
 ];
+
+export const personalProjects = [];
 
 export const skillCategories = [
   {
