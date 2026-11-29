@@ -1,9 +1,9 @@
 import React, { useState } from "react";
-import { ArrowUpRight, Check, Copy, FileText, Globe, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Globe, Mail, MapPin, Phone } from "lucide-react";
 import { Github, Linkedin } from "./Icons";
 import { personalInfo } from "../data/portfolioData";
 
-export default function Contact({ onOpenResume }) {
+export default function Contact() {
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = () => {
@@ -17,8 +17,8 @@ export default function Contact({ onOpenResume }) {
   return (
     <section id="contact" className="contact-section">
       <div className="section-container">
-        <div className="contact-card spotlight-card reveal-on-scroll">
-          <div className="contact-main-col">
+        <div className="contact-card spotlight-card" data-aos="zoom-in">
+          <div className="contact-main-col" data-aos="fade-right" data-aos-delay="80">
             <span className="section-eyebrow">Contact</span>
             <h2 className="section-title">
               Open to Software, Android, Frontend, and Full-Stack roles
@@ -31,6 +31,8 @@ export default function Contact({ onOpenResume }) {
               <a
                 href={`mailto:${personalInfo.email}?subject=Opportunity%20for%20Sham%20R`}
                 className="btn-primary"
+                data-aos="zoom-in"
+                data-aos-delay="120"
               >
                 <Mail size={16} />
                 <span>Send Email</span>
@@ -40,40 +42,31 @@ export default function Contact({ onOpenResume }) {
                 type="button"
                 className="btn-secondary"
                 onClick={handleCopyEmail}
+                data-aos="zoom-in"
+                data-aos-delay="180"
               >
                 {copied ? <Check size={16} /> : <Copy size={16} />}
                 <span>{copied ? "Email Copied" : personalInfo.email}</span>
               </button>
-
-              {onOpenResume && (
-                <button
-                  type="button"
-                  className="btn-text-link"
-                  onClick={onOpenResume}
-                >
-                  <FileText size={15} />
-                  <span>View Resume</span>
-                </button>
-              )}
             </div>
           </div>
 
-          <div className="contact-details-col">
-            <div className="contact-detail-item">
+          <div className="contact-details-col" data-aos="fade-left" data-aos-delay="120">
+            <div className="contact-detail-item" data-aos="fade-left" data-aos-delay="150">
               <span className="detail-label">
                 <MapPin size={13} />
                 <span>Location</span>
               </span>
               <span className="detail-value">{personalInfo.location}</span>
             </div>
-            <div className="contact-detail-item">
+            <div className="contact-detail-item" data-aos="fade-left" data-aos-delay="210">
               <span className="detail-label">
                 <Phone size={13} />
                 <span>Phone</span>
               </span>
               <span className="detail-value">{personalInfo.phone}</span>
             </div>
-            <div className="contact-detail-item">
+            <div className="contact-detail-item" data-aos="fade-left" data-aos-delay="270">
               <span className="detail-label">
                 <Globe size={13} />
                 <span>Profiles</span>

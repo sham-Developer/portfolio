@@ -51,8 +51,8 @@ export default function Projects() {
   return (
     <section id="projects" className="projects-section">
       <div className="section-container">
-        <div className="projects-header-row reveal-on-scroll">
-          <div className="section-header">
+        <div className="projects-header-row">
+          <div className="section-header" data-aos="fade-right">
             <span className="section-eyebrow">Selected Projects</span>
             <h2 className="section-title">
               Production systems built for real workflows
@@ -62,8 +62,8 @@ export default function Projects() {
             </p>
           </div>
 
-          <div className="filter-tabs-row" role="tablist" aria-label="Filter projects by domain">
-            {filterTabs.map((tab) => {
+          <div className="filter-tabs-row" role="tablist" aria-label="Filter projects by domain" data-aos="fade-left">
+            {filterTabs.map((tab, tIdx) => {
               const Icon = tab.icon;
               const isActive = activeFilter === tab.id;
               return (
@@ -74,6 +74,8 @@ export default function Projects() {
                   aria-selected={isActive}
                   className={`filter-tab-btn ${isActive ? "is-active" : ""}`}
                   onClick={() => handleFilterChange(tab.id)}
+                  data-aos="zoom-in"
+                  data-aos-delay={tIdx * 55}
                 >
                   <Icon size={14} />
                   <span>{tab.label}</span>
@@ -85,7 +87,8 @@ export default function Projects() {
 
         {/* Interactive Project Carousel */}
         <div
-          className="projects-carousel reveal-on-scroll reveal-delay-1"
+          className="projects-carousel"
+          data-aos="zoom-in-up"
           tabIndex={0}
           onKeyDown={handleKeyDown}
           aria-roledescription="carousel"
@@ -100,17 +103,21 @@ export default function Projects() {
                 <div key={proj.id} className="carousel-slide">
                   <article className="project-lead-card spotlight-card carousel-project-card">
                     <div className="project-lead-content">
-                      <div className="project-meta-row">
+                      <div className="project-meta-row" data-aos="fade-down" data-aos-delay="50">
                         <span className="project-category">{proj.category}</span>
                         {proj.badge && <span className="project-badge">{proj.badge}</span>}
                       </div>
 
-                      <h3 className="project-card-title">{proj.title}</h3>
-                      <p className="project-card-summary">{proj.summary}</p>
+                      <h3 className="project-card-title" data-aos="fade-right" data-aos-delay="90">
+                        {proj.title}
+                      </h3>
+                      <p className="project-card-summary" data-aos="fade-up" data-aos-delay="130">
+                        {proj.summary}
+                      </p>
 
                       <ul className="project-feature-list">
                         {proj.keyPoints.slice(0, 2).map((pt, i) => (
-                          <li key={i}>
+                          <li key={i} data-aos="fade-right" data-aos-delay={160 + i * 50}>
                             <Check size={15} className="feature-check-icon" />
                             <span>{pt}</span>
                           </li>
@@ -119,14 +126,19 @@ export default function Projects() {
 
                       <div className="project-tech-row">
                         {proj.technologies.map((tech, i) => (
-                          <span key={i} className="tech-tag">
+                          <span
+                            key={i}
+                            className="tech-tag"
+                            data-aos="zoom-in"
+                            data-aos-delay={220 + i * 40}
+                          >
                             {tech}
                           </span>
                         ))}
                       </div>
                     </div>
 
-                    <div className="project-lead-media">
+                    <div className="project-lead-media" data-aos="zoom-in-left" data-aos-delay="120">
                       <img
                         src={proj.image}
                         alt={proj.title}

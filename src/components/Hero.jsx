@@ -6,7 +6,6 @@ import {
   Cpu,
   Database,
   Eye,
-  FileText,
   Layers,
   Mail,
   Smartphone
@@ -30,7 +29,7 @@ const CUBE_FACES = [
   { label: "Full Stack", icon: Layers, cls: "cube-bottom" }
 ];
 
-export default function Hero({ onOpenResume }) {
+export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
   const [typedText, setTypedText] = useState(ROLES[0]);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -83,46 +82,37 @@ export default function Hero({ onOpenResume }) {
     <section id="hero" className="hero-section">
       <div className="hero-container">
         <div className="hero-content">
-          <div className="hero-status-badge">
-            <span className="status-pulse-dot" aria-hidden="true" />
-            <span>Available for opportunities</span>
+          <div className="hero-kicker" data-aos="fade-down">
+            <span className="kicker-rule" aria-hidden="true" />
+            <span>{personalInfo.title}</span>
           </div>
 
-          <h1 className="hero-name">
+          <h1 className="hero-name" data-aos="fade-right" data-aos-delay="70">
             Hi, I&apos;m <span className="hero-name-accent">{personalInfo.name}</span>
           </h1>
 
-          <div className="hero-typed-role" aria-live="polite">
+          <div className="hero-typed-role" aria-live="polite" data-aos="fade-right" data-aos-delay="130">
             <span className="typed-role-text">{typedText}</span>
             <span className="typed-cursor" aria-hidden="true">|</span>
           </div>
 
-          <p className="hero-intro">
+          <p className="hero-intro" data-aos="fade-up" data-aos-delay="190">
             {personalInfo.intro}
           </p>
 
-          <div className="hero-cta-group">
+          <div className="hero-cta-group" data-aos="fade-up" data-aos-delay="240">
             <a href="#projects" className="btn-primary">
               <span>View Projects</span>
               <ArrowDown size={16} />
             </a>
 
-            <button
-              type="button"
-              className="btn-secondary"
-              onClick={onOpenResume}
-            >
-              <FileText size={16} />
-              <span>Download Resume</span>
-            </button>
-
-            <a href="#contact" className="btn-text-link">
-              <Mail size={15} />
+            <a href="#contact" className="btn-secondary">
+              <Mail size={16} />
               <span>Contact Me</span>
             </a>
           </div>
 
-          <div className="hero-meta-links">
+          <div className="hero-meta-links" data-aos="fade-up" data-aos-delay="300">
             <a
               href={personalInfo.github}
               target="_blank"
@@ -155,6 +145,8 @@ export default function Hero({ onOpenResume }) {
           ref={sceneRef}
           onMouseMove={handleSceneMouseMove}
           onMouseLeave={handleSceneMouseLeave}
+          data-aos="zoom-in"
+          data-aos-delay="140"
         >
           <div
             className="hero-3d-stage"

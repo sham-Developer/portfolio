@@ -3,7 +3,7 @@ import { ArrowUp } from "lucide-react";
 
 const CURRENT_YEAR = new Date().getFullYear();
 
-export default function Footer({ onOpenResume }) {
+export default function Footer() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -18,24 +18,21 @@ export default function Footer({ onOpenResume }) {
           </span>
         </div>
 
-        <div className="footer-links">
+        <nav className="footer-links" aria-label="Footer Navigation">
           <a href="#about">About</a>
           <a href="#projects">Projects</a>
           <a href="#skills">Skills</a>
           <a href="#contact">Contact</a>
-          <button type="button" className="footer-btn-link" onClick={onOpenResume}>
-            Resume
-          </button>
           <button
             type="button"
             className="footer-top-btn"
             onClick={scrollToTop}
             aria-label="Back to top"
           >
-            <span>Top</span>
+            <span>Back to top</span>
             <ArrowUp size={14} />
           </button>
-        </div>
+        </nav>
       </div>
     </footer>
   );

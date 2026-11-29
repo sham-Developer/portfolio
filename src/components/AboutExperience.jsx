@@ -8,7 +8,7 @@ export default function AboutExperience() {
   return (
     <section id="about" className="about-section">
       <div className="section-container">
-        <div className="section-header reveal-on-scroll">
+        <div className="section-header" data-aos="fade-down">
           <span className="section-eyebrow">About &amp; Experience</span>
           <h2 className="section-title">
             From full-stack development to leading delivery teams
@@ -17,23 +17,25 @@ export default function AboutExperience() {
 
         <div className="about-experience-grid">
           {/* Left Column: Concise Bio + Education */}
-          <div className="about-bio-col reveal-on-scroll">
-            <p className="about-lead-text">
+          <div className="about-bio-col" data-aos="fade-right">
+            <p className="about-lead-text" data-aos="fade-up" data-aos-delay="60">
               {personalInfo.aboutSummary}
             </p>
 
             <div className="about-focus-block">
-              <h3 className="about-sub-heading">Core Responsibilities</h3>
+              <h3 className="about-sub-heading" data-aos="fade-right" data-aos-delay="90">
+                Core Responsibilities
+              </h3>
               <ul className="about-focus-list">
-                <li>
+                <li data-aos="fade-up-right" data-aos-delay="120">
                   <CheckCircle2 size={15} className="inline-accent-icon" />
                   <span>Client requirement gathering, scoping, and technical architecture</span>
                 </li>
-                <li>
+                <li data-aos="fade-up-right" data-aos-delay="170">
                   <CheckCircle2 size={15} className="inline-accent-icon" />
                   <span>Code reviews, sprint coordination, and mentoring a 5+ developer team</span>
                 </li>
-                <li>
+                <li data-aos="fade-up-right" data-aos-delay="220">
                   <CheckCircle2 size={15} className="inline-accent-icon" />
                   <span>Hands-on development across React, Node.js, PHP, Android, and Python</span>
                 </li>
@@ -47,7 +49,7 @@ export default function AboutExperience() {
               </h3>
               <div className="edu-list">
                 {education.map((edu, idx) => (
-                  <div key={idx} className="edu-item spotlight-card">
+                  <div key={idx} className="edu-item spotlight-card" data-aos="zoom-in" data-aos-delay={idx * 80}>
                     <div className="edu-item-top">
                       <strong>{edu.degree}</strong>
                       <span className="edu-period">{edu.period}</span>
@@ -56,7 +58,7 @@ export default function AboutExperience() {
                   </div>
                 ))}
                 {certifications.map((cert, idx) => (
-                  <div key={`cert-${idx}`} className="edu-item spotlight-card">
+                  <div key={`cert-${idx}`} className="edu-item spotlight-card" data-aos="zoom-in" data-aos-delay={160}>
                     <div className="edu-item-top">
                       <strong className="edu-cert-title">
                         <Award size={14} className="inline-accent-icon" />
@@ -79,7 +81,9 @@ export default function AboutExperience() {
                 return (
                   <article
                     key={idx}
-                    className={`timeline-card spotlight-card reveal-on-scroll reveal-delay-${idx + 1} ${isOpen ? "is-expanded" : ""}`}
+                    className={`timeline-card spotlight-card ${isOpen ? "is-expanded" : ""}`}
+                    data-aos="fade-left"
+                    data-aos-delay={idx * 90}
                   >
                     <button
                       type="button"
@@ -115,13 +119,20 @@ export default function AboutExperience() {
                       <div className="timeline-card-body">
                         <ul className="timeline-highlights">
                           {exp.highlights.map((item, hIdx) => (
-                            <li key={hIdx}>{item}</li>
+                            <li key={hIdx} data-aos="fade-left" data-aos-delay={hIdx * 50}>
+                              {item}
+                            </li>
                           ))}
                         </ul>
 
                         <div className="timeline-tech-list">
                           {exp.technologies.map((tech, tIdx) => (
-                            <span key={tIdx} className="tech-tag-sm">
+                            <span
+                              key={tIdx}
+                              className="tech-tag-sm"
+                              data-aos="zoom-in"
+                              data-aos-delay={tIdx * 35}
+                            >
                               {tech}
                             </span>
                           ))}

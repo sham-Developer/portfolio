@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { FileText, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 const navLinks = [
   { label: "About", href: "#about", id: "about" },
@@ -8,7 +8,7 @@ const navLinks = [
   { label: "Contact", href: "#contact", id: "contact" }
 ];
 
-export default function Navbar({ onOpenResume }) {
+export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -65,15 +65,6 @@ export default function Navbar({ onOpenResume }) {
         <div className="header-actions">
           <button
             type="button"
-            className="btn-resume-nav"
-            onClick={onOpenResume}
-          >
-            <FileText size={15} />
-            <span>Resume</span>
-          </button>
-
-          <button
-            type="button"
             className="mobile-menu-btn"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -96,17 +87,6 @@ export default function Navbar({ onOpenResume }) {
               {link.label}
             </a>
           ))}
-          <button
-            type="button"
-            className="mobile-resume-btn"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onOpenResume();
-            }}
-          >
-            <FileText size={16} />
-            <span>View & Download Resume</span>
-          </button>
         </nav>
       )}
     </header>
